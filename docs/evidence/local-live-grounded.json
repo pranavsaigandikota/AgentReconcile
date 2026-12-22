@@ -1,0 +1,258 @@
+{
+  "id": "f777e61a-874d-4a54-bbd7-e4e8a5971f33",
+  "target": "AgentReconcile engine",
+  "provider": "openai-compatible-gateway",
+  "model": "llama3.1:8b",
+  "status": "verified",
+  "diagnosis": {
+    "summary": "status: UP \u00b7 response counts \u00b7 200: 21",
+    "severity": "info",
+    "findings": [
+      {
+        "statement": "status: UP",
+        "evidence_ids": [
+          "health:fbb18201a63b"
+        ],
+        "field": "status",
+        "value": "UP"
+      },
+      {
+        "statement": "response counts \u00b7 200: 21",
+        "evidence_ids": [
+          "traffic:1074786fcd37"
+        ],
+        "field": "response_counts.200",
+        "value": 21
+      },
+      {
+        "statement": "measured requests: 21",
+        "evidence_ids": [
+          "traffic:1074786fcd37"
+        ],
+        "field": "measured_requests",
+        "value": 21
+      },
+      {
+        "statement": "committed heap bytes: 71303168",
+        "evidence_ids": [
+          "runtime:555453b66c21"
+        ],
+        "field": "committed_heap_bytes",
+        "value": 71303168
+      }
+    ],
+    "next_checks": []
+  },
+  "reason": null,
+  "window_start": "2026-12-21T18:28:00+00:00",
+  "window_end": "2026-12-21T18:43:00+00:00",
+  "checked_at": "2026-12-21T18:46:00.124539+00:00",
+  "elapsed_ms": 2186,
+  "repairs": 1,
+  "repair_strategy": "selective",
+  "reused_analyses": 2,
+  "input_tokens": 2332,
+  "output_tokens": 223,
+  "evidence": [
+    {
+      "id": "health:fbb18201a63b",
+      "tool": "health",
+      "version": "fbb18201a63baf8d2176c10e0013ed6dd2ce27bc7a5a59f5d2ba126616dd02cf",
+      "data": {
+        "status": "UP",
+        "source": "Spring Boot Actuator"
+      },
+      "observed_at": "2026-12-21T18:46:00.121344+00:00",
+      "max_age_seconds": 0
+    },
+    {
+      "id": "traffic:1074786fcd37",
+      "tool": "traffic",
+      "version": "1074786fcd37e6c7b6fe4afdc931a214f1871e9a629b12bb03bec323476e161f",
+      "data": {
+        "source": "Micrometer",
+        "scope": "since engine start; excludes Actuator and model relay",
+        "response_counts": {
+          "200": 21
+        },
+        "measured_requests": 21
+      },
+      "observed_at": "2026-12-21T18:46:00.124493+00:00",
+      "max_age_seconds": 0
+    },
+    {
+      "id": "runtime:555453b66c21",
+      "tool": "runtime",
+      "version": "555453b66c216d909d33062f04b1a407b4503f5961dcd06b29e0b8195b4a0606",
+      "data": {
+        "source": "Micrometer",
+        "committed_heap_bytes": 71303168,
+        "peak_threads": 77
+      },
+      "observed_at": "2026-12-21T18:45:58.168259+00:00",
+      "max_age_seconds": 30
+    }
+  ],
+  "trace": [
+    {
+      "kind": "model",
+      "tool": "plan",
+      "elapsed_ms": 218,
+      "model_ms": 218,
+      "first_content_ms": 46,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "read",
+      "tool": "health",
+      "elapsed_ms": 221,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "read",
+      "tool": "traffic",
+      "elapsed_ms": 227,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "read",
+      "tool": "runtime",
+      "elapsed_ms": 230,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:health",
+      "elapsed_ms": 548,
+      "model_ms": 318,
+      "first_content_ms": 29,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:traffic",
+      "elapsed_ms": 997,
+      "model_ms": 449,
+      "first_content_ms": 31,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:runtime",
+      "elapsed_ms": 1182,
+      "model_ms": 185,
+      "first_content_ms": 31,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "model",
+      "tool": "diagnosis",
+      "elapsed_ms": 1589,
+      "model_ms": 407,
+      "first_content_ms": 38,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "validate",
+      "tool": "health",
+      "elapsed_ms": 1592,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "validate",
+      "tool": "traffic",
+      "elapsed_ms": 1595,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "age_checked",
+      "tool": "runtime",
+      "elapsed_ms": 1595,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "invalidated",
+      "tool": "traffic",
+      "elapsed_ms": 1595,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "reused",
+      "tool": "health",
+      "elapsed_ms": 1595,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:traffic",
+      "elapsed_ms": 1927,
+      "model_ms": 332,
+      "first_content_ms": 99,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "reused",
+      "tool": "runtime",
+      "elapsed_ms": 1927,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "model",
+      "tool": "diagnosis",
+      "elapsed_ms": 2180,
+      "model_ms": 253,
+      "first_content_ms": 69,
+      "replica": "upstream-1"
+    },
+    {
+      "kind": "validate",
+      "tool": "health",
+      "elapsed_ms": 2183,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "validate",
+      "tool": "traffic",
+      "elapsed_ms": 2186,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "age_checked",
+      "tool": "runtime",
+      "elapsed_ms": 2186,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    },
+    {
+      "kind": "released",
+      "tool": "diagnosis",
+      "elapsed_ms": 2186,
+      "model_ms": null,
+      "first_content_ms": null,
+      "replica": null
+    }
+  ]
+}

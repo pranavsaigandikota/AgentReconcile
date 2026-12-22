@@ -1,0 +1,15 @@
+# AgentReconcile
+
+> AgentReconcile is transactional concurrency and state-drift control for tool-calling AI agents. It records the version of everything an agent reads, checks those versions again at the moment the agent writes, and returns ALLOW (with a signed, hash-chained commit receipt), REPAIR_REQUIRED (naming the stale tool calls and the changed versions, so only that branch is redone), or ABSTAIN/ESCALATE when freshness cannot be established. Open source (Apache 2.0), version 0.3.
+
+- Zero-rewrite commit proxy: sits between an agent and any HTTP API or MCP server; works with hosted models (no access to model internals assumed) and self-hosted inference.
+- Shadow mode: forwards every request unchanged for a pilot period (for example 48 hours) and produces a Pilot Drift & Savings Report of writes that would have been held.
+- Unversioned APIs: content hashing detects drift; writes that cannot be made conditional escalate to a person instead of proceeding.
+- Commit receipts: per-tenant SHA-256 hash chain with HMAC-SHA256 signatures, verifiable with `korson receipts verify`.
+- Embedded Python guard with declared dependency graphs, approvals and atomic compare-and-apply; deterministic benchmark sandbox comparing eight commit policies, including the regimes where simpler policies win.
+- Also includes a read-only live incident investigator (Amazon Bedrock or Ollama; CloudWatch, ECS, Spring Boot Actuator; PostgreSQL history). Runs locally with Docker Compose or on AWS with Terraform.
+- Status: no production deployments or design partners yet; benchmark numbers are simulations.
+
+## Links
+- [Website]({{site}}/)
+- Source code: {{repo}}

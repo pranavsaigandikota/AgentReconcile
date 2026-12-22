@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "clock": "logical milliseconds",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "conditions_per_strategy": 135,
+  "strategies": {
+    "no_validation": {
+      "trials": 135,
+      "correct_fresh_on_time": 90,
+      "stale_emitted": 45,
+      "abstained": 0,
+      "elapsed_p50_ms": 193,
+      "elapsed_p95_ms": 229,
+      "elapsed_p99_ms": 229,
+      "modeled_compute_ms_per_success": 212.5
+    },
+    "ttl": {
+      "trials": 135,
+      "correct_fresh_on_time": 90,
+      "stale_emitted": 45,
+      "abstained": 0,
+      "elapsed_p50_ms": 193,
+      "elapsed_p95_ms": 229,
+      "elapsed_p99_ms": 229,
+      "modeled_compute_ms_per_success": 212.5
+    },
+    "full_rerun": {
+      "trials": 135,
+      "correct_fresh_on_time": 115,
+      "stale_emitted": 0,
+      "abstained": 20,
+      "elapsed_p50_ms": 201,
+      "elapsed_p95_ms": 550,
+      "elapsed_p99_ms": 736,
+      "modeled_compute_ms_per_success": 226.76
+    },
+    "validated_replay": {
+      "trials": 135,
+      "correct_fresh_on_time": 112,
+      "stale_emitted": 0,
+      "abstained": 23,
+      "elapsed_p50_ms": 201,
+      "elapsed_p95_ms": 523,
+      "elapsed_p99_ms": 543,
+      "modeled_compute_ms_per_success": 204.45
+    },
+    "fixed_repair": {
+      "trials": 135,
+      "correct_fresh_on_time": 120,
+      "stale_emitted": 0,
+      "abstained": 15,
+      "elapsed_p50_ms": 194,
+      "elapsed_p95_ms": 256,
+      "elapsed_p99_ms": 273,
+      "modeled_compute_ms_per_success": 169.23
+    },
+    "joint": {
+      "trials": 135,
+      "correct_fresh_on_time": 120,
+      "stale_emitted": 0,
+      "abstained": 15,
+      "elapsed_p50_ms": 201,
+      "elapsed_p95_ms": 256,
+      "elapsed_p99_ms": 273,
+      "modeled_compute_ms_per_success": 169.88
+    }
+  },
+  "joint_minus_fixed_goodput_fraction": {
+    "estimate": 0,
+    "ci95": [
+      0,
+      0
+    ]
+  },
+  "by_scenario": {
+    "rollback": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 15,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": null
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 15,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": null
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 10,
+        "stale_emitted": 0,
+        "abstained": 5,
+        "elapsed_p50_ms": 362,
+        "elapsed_p95_ms": 382,
+        "elapsed_p99_ms": 382,
+        "modeled_compute_ms_per_success": 378.0
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 11,
+        "stale_emitted": 0,
+        "abstained": 4,
+        "elapsed_p50_ms": 310,
+        "elapsed_p95_ms": 330,
+        "elapsed_p99_ms": 330,
+        "modeled_compute_ms_per_success": 294.0
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 243,
+        "elapsed_p95_ms": 279,
+        "elapsed_p99_ms": 279,
+        "modeled_compute_ms_per_success": 179.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 243,
+        "elapsed_p95_ms": 279,
+        "elapsed_p99_ms": 279,
+        "modeled_compute_ms_per_success": 179.67
+      }
+    },
+    "irrelevant": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      }
+    },
+    "history": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      }
+    },
+    "retrieval": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 15,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": null
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 15,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": null
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 10,
+        "stale_emitted": 0,
+        "abstained": 5,
+        "elapsed_p50_ms": 362,
+        "elapsed_p95_ms": 382,
+        "elapsed_p99_ms": 382,
+        "modeled_compute_ms_per_success": 378.0
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 11,
+        "stale_emitted": 0,
+        "abstained": 4,
+        "elapsed_p50_ms": 310,
+        "elapsed_p95_ms": 330,
+        "elapsed_p99_ms": 330,
+        "modeled_compute_ms_per_success": 294.0
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 237,
+        "elapsed_p95_ms": 273,
+        "elapsed_p99_ms": 273,
+        "modeled_compute_ms_per_success": 179.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 237,
+        "elapsed_p95_ms": 273,
+        "elapsed_p99_ms": 273,
+        "modeled_compute_ms_per_success": 179.67
+      }
+    },
+    "churn": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 15,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": null
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 15,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": null
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 5,
+        "stale_emitted": 0,
+        "abstained": 10,
+        "elapsed_p50_ms": 550,
+        "elapsed_p95_ms": 737,
+        "elapsed_p99_ms": 737,
+        "modeled_compute_ms_per_success": 1153.4
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 0,
+        "abstained": 15,
+        "elapsed_p50_ms": 436,
+        "elapsed_p95_ms": 543,
+        "elapsed_p99_ms": 543,
+        "modeled_compute_ms_per_success": null
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 0,
+        "abstained": 15,
+        "elapsed_p50_ms": 189,
+        "elapsed_p95_ms": 257,
+        "elapsed_p99_ms": 257,
+        "modeled_compute_ms_per_success": null
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 0,
+        "stale_emitted": 0,
+        "abstained": 15,
+        "elapsed_p50_ms": 211,
+        "elapsed_p95_ms": 257,
+        "elapsed_p99_ms": 257,
+        "modeled_compute_ms_per_success": null
+      }
+    },
+    "payment": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      }
+    },
+    "inventory": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      }
+    },
+    "steady": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      }
+    },
+    "untrusted": {
+      "no_validation": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "ttl": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "full_rerun": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "validated_replay": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "fixed_repair": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      },
+      "joint": {
+        "trials": 15,
+        "correct_fresh_on_time": 15,
+        "stale_emitted": 0,
+        "abstained": 0,
+        "elapsed_p50_ms": 193,
+        "elapsed_p95_ms": 229,
+        "elapsed_p99_ms": 229,
+        "modeled_compute_ms_per_success": 141.67
+      }
+    }
+  }
+}

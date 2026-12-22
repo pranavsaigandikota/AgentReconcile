@@ -1,0 +1,118 @@
+<!--{
+  "title": "AgentReconcile | Stop AI agents from acting on stale data",
+  "description": "AgentReconcile checks everything an AI agent read against the live system before it writes. If something changed, the write waits and only the affected step is redone. Every decision gets a signed receipt. Open source.",
+  "ogTitle": "The world changes. Your agents should too.",
+  "ogDescription": "Commit-time checks for tool-calling AI agents: no stale writes, no full reruns, a receipt for every action."
+}-->
+<section class="hero">
+  <div class="wrap">
+    <p class="pill reveal">v0.3 · Open source · Apache 2.0</p>
+    <h1 class="reveal">The world changes.<br><span class="grad">Your agents should too.</span></h1>
+    <p class="lead reveal">AgentReconcile checks everything an AI agent read against the live system before it writes. If something changed, the write waits and only the affected step is redone.</p>
+    <div class="actions reveal">{{try:Try AgentReconcile}}<a class="btn btn-ghost" href="#start">Run the demo</a></div>
+  </div>
+  <div class="wrap-wide">
+    <figure class="shot reveal">
+      <img src="/assets/product.webp" width="2048" height="1280" alt="AgentReconcile live investigation: a revalidated answer with cited sources, runtime, token counts and repair passes.">
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2 class="reveal">Safe writes,<br>even when the data moves.</h2>
+    <div class="features">
+      <article class="feature reveal">
+        <span class="icon" style="--c:#2997ff"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <h3>Checked at the moment of commit</h3>
+        <p>Every read is versioned. Before a write goes out, AgentReconcile confirms nothing the agent relied on has changed, not just the record it is writing.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="icon" style="--c:#a259ff"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></span>
+        <h3>Repair only what changed</h3>
+        <p>When something did change, the agent gets the exact tool calls to redo. Everything that still holds is kept, so there is no full rerun.</p>
+      </article>
+      <article class="feature reveal">
+        <span class="icon" style="--c:#30d5c8"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <h3>A receipt for every write</h3>
+        <p>Each decision is signed and chained to the one before it, so a security review can check what the agent knew when it acted.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="adopt">
+  <div class="wrap">
+    <h2 class="reveal">Prove it on your own traffic.</h2>
+    <div class="split">
+      <ul class="points reveal">
+        <li><strong>No rewrite.</strong> Point your agent at the proxy. Works with any HTTP API or MCP server, and any model, hosted or self-hosted.</li>
+        <li><strong>Shadow first.</strong> For 48 hours every request goes through untouched. Then you get a report of each write that landed on changed data.</li>
+        <li><strong>Honest when unsure.</strong> If a system has no version to check, the write goes to a person instead of going through on a guess.</li>
+      </ul>
+      <figure class="verdict reveal" aria-label="Example response when a write is held">
+        <figcaption>What the agent gets back</figcaption>
+        <pre><code>{
+  "verdict": "REPAIR_REQUIRED",
+  "reason": "VERSION_DRIFT",
+  "invalidated_tool_call_ids": ["toolu_errors"],
+  "delta": {
+    "/metrics/checkout-5xx": { "t0": "r41", "t1": "r42" }
+  }
+}</code></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="wrap">
+    <p class="works-label reveal">Works with</p>
+    <ul class="works reveal">
+      <li>MCP servers</li><li>Any HTTP API</li><li>Hosted or self-hosted models</li><li>Amazon Bedrock</li><li>Ollama</li><li>OpenAI-compatible APIs</li><li>PostgreSQL</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <h2 class="reveal">Up and running in minutes.</h2>
+    <div class="start">
+      <article class="card reveal">
+        <span class="step">1</span>
+        <h3>See it in two minutes</h3>
+        <p>A rollback races a hotfix, first in shadow mode, then guarded. Runs entirely on your machine.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy commands">Copy</button><pre><code>{{#github}}git clone {{repo}} agentreconcile
+cd agentreconcile
+{{/github}}pip install ./sdk
+korson shadow demo</code></pre></div>
+      </article>
+      <article class="card reveal">
+        <span class="step">2</span>
+        <h3>Run a 48-hour pilot</h3>
+        <p>Shadow your real agent traffic. Nothing is blocked; you get a drift and savings report at the end.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy command">Copy</button><pre><code>korson proxy \
+  --upstream $API_URL \
+  --mode SHADOW \
+  --duration 48h \
+  --trace pilot.jsonl \
+  --report report.md</code></pre></div>
+      </article>
+      <article class="card reveal">
+        <span class="step">3</span>
+        <h3>Run the full product</h3>
+        <p>The live incident investigator, locally with Docker or on AWS with Terraform.</p>
+        <div class="code"><button class="copy" type="button" aria-label="Copy command">Copy</button><pre><code>docker compose up \
+  --build -d --wait</code></pre></div>
+        <div class="card-actions">{{github:Read the AWS guide|/blob/main/docs/aws.md}}</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="reveal">See it for yourself.</h2>
+    <div class="actions reveal">{{try:Try AgentReconcile}}{{github:View on GitHub}}</div>
+  </div>
+</section>

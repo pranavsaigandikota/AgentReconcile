@@ -1,0 +1,21 @@
+services:
+  engine:
+    environment:
+      AR_UPSTREAMS: ${AR_LIVE_UPSTREAMS:-http://host.docker.internal:11434/v1}
+  agent:
+    environment:
+      AR_LIVE_TOKEN: ${AR_LIVE_TOKEN:?Set AR_LIVE_TOKEN in .env.live}
+      AR_LIVE_PROVIDER: ${AR_LIVE_PROVIDER:-gateway}
+      AR_LIVE_MODEL: ${AR_LIVE_MODEL:-llama3.1:8b}
+      AR_OLLAMA_URL: ${AR_OLLAMA_URL:-http://host.docker.internal:11434}
+      AR_LIVE_TELEMETRY: actuator
+      AR_LIVE_DB_HOST: db
+      AR_LIVE_DB_PASSWORD: ${AR_DB_PASSWORD:-agentreconcile-local-db}
+      AR_LIVE_DB_SSLMODE: disable
+  dashboard:
+    environment:
+      AR_LIVE_TOKEN: ${AR_LIVE_TOKEN:?Set AR_LIVE_TOKEN in .env.live}
+      AR_PRODUCT_MODE: live
+      AR_ALLOW_LOCAL_UI: "true"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/live/settings').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

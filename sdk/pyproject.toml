@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "korson"
+version = "0.3.0"
+description = "Transactional commit gate, selective repair and commit receipts for tool-calling agents"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.scripts]
+korson = "korson.cli:main"
+
+[project.optional-dependencies]
+incident = ["fastapi==0.168.4", "uvicorn==0.58.0", "boto3==1.45.5", "psycopg[binary]==3.3.10"]
+
+[tool.setuptools.packages.find]
+include = ["korson*", "agentreconcile*"]

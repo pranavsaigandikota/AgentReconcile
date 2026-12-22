@@ -1,0 +1,16 @@
+{
+  "selective": {
+    "runs": 5,
+    "verified_with_traffic_repair": 5,
+    "reused_analyses": 10,
+    "median_elapsed_ms": 2193,
+    "median_input_tokens": 2332
+  },
+  "full_rerun": {
+    "runs": 5,
+    "verified_with_traffic_repair": 5,
+    "reused_analyses": 0,
+    "median_elapsed_ms": 2586,
+    "median_input_tokens": 2800
+  }
+}

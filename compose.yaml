@@ -1,0 +1,70 @@
+name: agentreconcile
+services:
+  db:
+    image: postgres:17.9-alpine
+    environment:
+      POSTGRES_DB: agentreconcile
+      POSTGRES_USER: agentreconcile
+      POSTGRES_PASSWORD: ${AR_DB_PASSWORD:-agentreconcile-local-db}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U agentreconcile -d agentreconcile"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  engine:
+    build: ./engine
+    environment:
+      AR_DB_URL: jdbc:postgresql://db:5432/agentreconcile?connectTimeout=5&socketTimeout=10
+      AR_DB_PASSWORD: ${AR_DB_PASSWORD:-agentreconcile-local-db}
+      AR_TOKENS: ${AR_TOKENS:-demo=agentreconcile-local-demo}
+      AR_UPSTREAMS: ${AR_UPSTREAMS:-}
+      AR_UPSTREAM_KEY: ${AR_UPSTREAM_KEY:-}
+    depends_on:
+      db: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${AR_ENGINE_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ': > /dev/tcp/127.0.0.1/8080'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  agent:
+    build: ./sdk
+    environment:
+      AR_ENGINE_URL: http://engine:8080
+      AR_TOKEN: ${AR_TOKEN:-agentreconcile-local-demo}
+    depends_on:
+      engine: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${AR_AGENT_PORT:-8090}:8090"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8090/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  dashboard:
+    build: ./dashboard
+    environment:
+      AR_ENGINE_URL: http://engine:8080
+      AR_AGENT_URL: http://agent:8090
+      AR_TOKEN: ${AR_TOKEN:-agentreconcile-local-demo}
+    depends_on:
+      agent: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${AR_DASHBOARD_PORT:-3030}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/runs').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  prometheus:
+    image: prom/prometheus:v3.10.0
+    profiles: ["observability"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+volumes:
+  postgres-data:

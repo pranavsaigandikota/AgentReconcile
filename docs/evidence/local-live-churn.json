@@ -1,0 +1,199 @@
+{
+  "id": "ea3eb979-7640-421c-93e9-4cd384fce6aa",
+  "target": "AgentReconcile engine",
+  "provider": "ollama",
+  "model": "llama3.1:8b",
+  "status": "abstained",
+  "diagnosis": null,
+  "reason": "Evidence continued to change during inference. A current diagnosis could not be released.",
+  "window_start": "2026-12-21T13:14:00-05:00",
+  "window_end": "2026-12-21T13:29:00-05:00",
+  "checked_at": "2026-12-21T13:31:39.649539-05:00",
+  "elapsed_ms": 15680,
+  "repairs": 2,
+  "input_tokens": 3508,
+  "output_tokens": 884,
+  "evidence": [
+    {
+      "id": "health:fbb18201a63b",
+      "tool": "health",
+      "version": "fbb18201a63baf8d2176c10e0013ed6dd2ce27bc7a5a59f5d2ba126616dd02cf",
+      "data": {
+        "status": "UP",
+        "source": "Spring Boot Actuator"
+      },
+      "observed_at": "2026-12-21T13:31:39.634714-05:00"
+    },
+    {
+      "id": "traffic:91012f7ed039",
+      "tool": "traffic",
+      "version": "91012f7ed039600a986147b736157bc4327c515617973d71e93c9aae389cf460",
+      "data": {
+        "source": "Micrometer",
+        "scope": "since engine start",
+        "response_counts": {
+          "200": 8
+        },
+        "measured_requests": 8
+      },
+      "observed_at": "2026-12-21T13:31:39.643189-05:00"
+    },
+    {
+      "id": "runtime:e02d9916f705",
+      "tool": "runtime",
+      "version": "e02d9916f705227009cb97fbe72839e1b1d93e87059971ca9f68db8073829eed",
+      "data": {
+        "source": "Micrometer",
+        "committed_heap_bytes": 71303168,
+        "peak_threads": 44
+      },
+      "observed_at": "2026-12-21T13:31:39.649493-05:00"
+    }
+  ],
+  "trace": [
+    {
+      "kind": "model",
+      "tool": "plan",
+      "elapsed_ms": 7890,
+      "model_ms": 7890
+    },
+    {
+      "kind": "read",
+      "tool": "health",
+      "elapsed_ms": 7912,
+      "model_ms": null
+    },
+    {
+      "kind": "read",
+      "tool": "traffic",
+      "elapsed_ms": 7928,
+      "model_ms": null
+    },
+    {
+      "kind": "read",
+      "tool": "runtime",
+      "elapsed_ms": 7936,
+      "model_ms": null
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:health",
+      "elapsed_ms": 8206,
+      "model_ms": 270
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:traffic",
+      "elapsed_ms": 8757,
+      "model_ms": 551
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:runtime",
+      "elapsed_ms": 9101,
+      "model_ms": 344
+    },
+    {
+      "kind": "model",
+      "tool": "diagnosis",
+      "elapsed_ms": 11045,
+      "model_ms": 1944
+    },
+    {
+      "kind": "validate",
+      "tool": "health",
+      "elapsed_ms": 11050,
+      "model_ms": null
+    },
+    {
+      "kind": "validate",
+      "tool": "traffic",
+      "elapsed_ms": 11061,
+      "model_ms": null
+    },
+    {
+      "kind": "validate",
+      "tool": "runtime",
+      "elapsed_ms": 11067,
+      "model_ms": null
+    },
+    {
+      "kind": "invalidated",
+      "tool": "runtime",
+      "elapsed_ms": 11067,
+      "model_ms": null
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:runtime",
+      "elapsed_ms": 11430,
+      "model_ms": 363
+    },
+    {
+      "kind": "model",
+      "tool": "diagnosis",
+      "elapsed_ms": 13335,
+      "model_ms": 1905
+    },
+    {
+      "kind": "validate",
+      "tool": "health",
+      "elapsed_ms": 13341,
+      "model_ms": null
+    },
+    {
+      "kind": "validate",
+      "tool": "traffic",
+      "elapsed_ms": 13348,
+      "model_ms": null
+    },
+    {
+      "kind": "validate",
+      "tool": "runtime",
+      "elapsed_ms": 13353,
+      "model_ms": null
+    },
+    {
+      "kind": "invalidated",
+      "tool": "runtime",
+      "elapsed_ms": 13353,
+      "model_ms": null
+    },
+    {
+      "kind": "model",
+      "tool": "analyse:runtime",
+      "elapsed_ms": 13682,
+      "model_ms": 329
+    },
+    {
+      "kind": "model",
+      "tool": "diagnosis",
+      "elapsed_ms": 15660,
+      "model_ms": 1977
+    },
+    {
+      "kind": "validate",
+      "tool": "health",
+      "elapsed_ms": 15665,
+      "model_ms": null
+    },
+    {
+      "kind": "validate",
+      "tool": "traffic",
+      "elapsed_ms": 15673,
+      "model_ms": null
+    },
+    {
+      "kind": "validate",
+      "tool": "runtime",
+      "elapsed_ms": 15680,
+      "model_ms": null
+    },
+    {
+      "kind": "invalidated",
+      "tool": "runtime",
+      "elapsed_ms": 15680,
+      "model_ms": null
+    }
+  ]
+}
